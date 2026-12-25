@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Overcrank</title>
+<meta name="claude:search" content="Overcrank: race cars, bikes, boats, helicopters and planes around one island, and build the engines that drive them.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+<link rel="stylesheet" href="./css/base.css"><link rel="stylesheet" href="./css/ui.css"><link rel="stylesheet" href="./css/hud.css"><link rel="stylesheet" href="./css/bench.css">
+</head><body><canvas id="view"></canvas><div id="hud" class="layer"></div><div id="ui" class="layer"></div>
+<script type="module">const t=new URLSearchParams(location.search).get('test');import(t&&/^[a-z]+$/.test(t)?`./js/tests/${t}.js`:'./js/main.js');</script></body></html>

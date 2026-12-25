@@ -1,0 +1,2 @@
+const m = `const m=async()=>{let a=performance.now(),k=0;while(performance.now()-a<2500){await new Promise(r=>requestAnimationFrame(r));k++}return +((performance.now()-a)/k).toFixed(1)};`;
+export default [['cedar', 'await g.sky("rain");g.at("cedar",500,2.2);await w(1500);' + m + 'return m()'], ['blossom', 'await g.sky("spring");g.at("blossom",700,2.2);await w(1500);' + m + 'return m()'], ['neon', 'await g.sky("neon");g.at("neon",1300,2.2);await w(1500);' + m + 'return m()'], ['mesa', 'await g.sky("sunset");g.at("mesa",500,2.2);await w(1500);' + m + 'return m()']];

@@ -1,0 +1,13 @@
+const P = (car, id) => `const {COURSES}=await import('/js/land.js');const {save}=await import('/js/save.js');save.set.quality='medium';g.ad=null;g.level(2);g.choose('${car}');await g.start(COURSES.find(c=>c.id==='${id}'),{mode:'race',laps:3});const {Bot}=await import('/js/race.js');g.auto=new Bot(g.race.me,g.race,.8);g.skip(8);
+const T={},wrap=(o,n,l)=>{const f=o[n];o[n]=function(...a){const t=performance.now();const r=f.apply(this,a);T[l]=(T[l]||0)+performance.now()-t;return r};return ()=>{delete o[n];if(o[n]!==f)o[n]=f}};
+const un=[wrap(g,'frame','frame'),wrap(g.race,'step','race'),wrap(g.fx,'frame','fx'),wrap(g.hud,'frame','hud'),wrap(g.audio,'frame','audio'),wrap(g.gfx,'draw','draw'),wrap(g.gfx,'shadows','shad'),wrap(g.gfx.post,'run','post'),wrap(g.gfx.flora,'update','flora'),wrap(g,'camera','cam')];for(const [v,e] of g.views)un.push(wrap(e.w,'update','views'));
+const m=async(ms=1500)=>{await w(300);for(const k in T)T[k]=0;let a=performance.now(),k=0;while(performance.now()-a<ms){await new Promise(r=>requestAnimationFrame(r));k++}const o={all:+((performance.now()-a)/k).toFixed(1)};for(const i in T)o[i]=+(T[i]/k).toFixed(1);return o};
+const out={base:await m(3000)};un.forEach(f=>f());const q=async(n,off,on)=>{off();out[n]=(await m()).all;on()};const G=g.gfx;
+await q('noVehicles',()=>{for(const [v,e] of g.views)e.w.group.scale.setScalar(.0001)},()=>{for(const [v,e] of g.views)e.w.group.scale.setScalar(1)});
+await q('noRivalDraw',()=>{for(const [v,e] of g.views)if(v!==g.race.me){e.w.group.traverse(o=>o.layers.disableAll())}},()=>{for(const [v,e] of g.views)e.w.group.traverse(o=>o.layers.enable(0))});
+await q('noFx',()=>G.scene.remove(g.fx.group),()=>G.scene.add(g.fx.group));
+await q('noShadow',()=>G.shadows=()=>{},()=>{delete G.shadows});
+await q('small',()=>{G.scale=.5;G.size()},()=>{G.scale=1;G.size()});
+await q('hudHidden',()=>g.hud.root.style.display='none',()=>g.hud.root.style.display='');
+await q('nothing',()=>{G.draw=()=>{}},()=>{delete G.draw});out.base2=(await m()).all;return out`;
+export default [['car', P('kanzashi', 'blossom')], ['boat', P('tern', 'bay')], ['bike', P('trail', 'cedar')]];

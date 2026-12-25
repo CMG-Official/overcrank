@@ -1,0 +1,1 @@
+export default [['coast','g.at("blossom",700,2.6); await w(1500); return window.__load'],['mesa','await g.sky("sunset"); g.at("mesa",500,3); await w(1500)'],['neon3','await g.sky("neon"); g.at("neon",1300,3); await w(1500)']];

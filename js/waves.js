@@ -1,0 +1,3 @@
+// The sea: the same waves move the water you see and the boats on it. No three.js, runs in Node.
+export const WAVES = [[.92, .39, .043, 1.0, .62], [.55, .83, .071, .52, .80], [-.32, .95, .113, .30, 1.02], [.99, -.10, .171, .20, 1.28], [.70, -.71, .262, .115, 1.60], [-.80, .60, .41, .065, 2.0]];
+export function seaY(x, z, t, amp, out) { let y = 0, dx = 0, dz = 0; for (const [a, b, k, h, w] of WAVES) { const f = (x * a + z * b) * k + t * w, e = Math.exp(Math.sin(f) - 1) * h, d = e * Math.cos(f) * k; y += e - .47 * h; dx += d * a; dz += d * b; } if (out) { out.x = -dx * amp; out.z = -dz * amp; } return y * amp; }

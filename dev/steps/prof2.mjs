@@ -1,0 +1,8 @@
+const P = (car, id) => `const {COURSES}=await import('/js/land.js');const {save}=await import('/js/save.js');save.set.quality='medium';g.ad=null;g.level(6);g.choose('${car}');await g.start(COURSES.find(c=>c.id==='${id}'),{mode:'race',laps:3});const {Bot}=await import('/js/race.js');g.auto=new Bot(g.race.me,g.race,.8);g.skip(9);const G=g.gfx;const out={};
+const gl=G.r.getContext();const m=async()=>{await w(250);let a=performance.now(),k=0,js=0;const f=G.draw;G.draw=function(d){const t=performance.now();f.call(this,d);js+=performance.now()-t};while(performance.now()-a<1500){await new Promise(r=>requestAnimationFrame(r));k++}const r=[+((performance.now()-a)/k).toFixed(1),+(js/k).toFixed(1)];delete G.draw;return r};
+g.mode='pause';g.ui.hide();out.pausedBase=await m();const q=async(n,off,on)=>{off();out[n]=await m();on()};const vis=(n,o)=>q(n,()=>o.visible=false,()=>o.visible=true);
+await vis('-near',G.flora.near);await vis('-far',G.flora.far);await vis('-ground',G.ter.mesh);await vis('-sea',G.sea.mesh);await vis('-props',G.props.group);await vis('-sky',G.sky.mesh);await vis('-fx',g.fx.group);
+await q('-cars',()=>{for(const [v,e] of g.views)e.w.group.traverse(o=>o.layers.disableAll())},()=>{for(const [v,e] of g.views)e.w.group.traverse(o=>o.layers.enable(0))});
+await q('-shad',()=>G.shadows=()=>{},()=>{delete G.shadows});await q('-post',()=>G.post.run=()=>{G.r.setRenderTarget(null)},()=>{delete G.post.run});await q('-foam',()=>G.foam.step=()=>{},()=>{delete G.foam.step});
+await q('-hud',()=>g.hud.root.style.display='none',()=>g.hud.root.style.display='');out.end=await m();return out`;
+export default [['bike', P('trail', 'cedar')], ['plane', P('squall', 'summit')], ['boat', P('tern', 'storm')]];

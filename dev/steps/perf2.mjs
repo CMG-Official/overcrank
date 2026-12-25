@@ -1,0 +1,10 @@
+const M = `const G=g.g;const m=async(n,off,on)=>{off?.();await w(400);let a=performance.now(),k=0;while(performance.now()-a<1800){await new Promise(r=>requestAnimationFrame(r));k++}out[n]=+((performance.now()-a)/k).toFixed(1);on?.()};const out={};
+const sh=G.shadows.bind(G),R=G.r.render;await m('all');
+await m('noTreeCast',()=>G.flora.cast.visible=false,()=>G.flora.cast.visible=true);await m('noPropCast',()=>G.props.cast.visible=false,()=>G.props.cast.visible=true);
+await m('nearOnly',()=>{G.shadows=()=>{G.frame|=1;G.dirty=false;sh()}},()=>{delete G.shadows});
+let c=0;await m('far1in6',()=>{G.shadows=()=>{const f=G.frame;G.frame=(c++%6)?1:0;sh();G.frame=f}},()=>{delete G.shadows});
+const ms=async(n,s)=>m(n,()=>{G.post.q={...G.q,msaa:s};G.post.size(G.W,G.H)});await ms('msaa2',2);await ms('msaa0',0);G.post.q=G.q;G.post.size(G.W,G.H);
+await m('no a2c',()=>G.scene.traverse(o=>{if(o.material?.alphaToCoverage){o.material.alphaToCoverage=false;o.material._a=1}}),()=>G.scene.traverse(o=>{if(o.material?._a)o.material.alphaToCoverage=true}));
+await m('nomirror',()=>U.uWet.value=0);
+await m('all2');return out;`;
+export default [['cedar', 'const U=g.U;await g.sky("rain");g.at("cedar",500,2.2);await w(1500);' + M]];

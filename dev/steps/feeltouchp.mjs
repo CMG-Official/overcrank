@@ -1,0 +1,5 @@
+const pk=`g.hud.thumbs(); `;
+export default [
+ ['car',`${pk} g.open({course:"blossom",s:900,v:50,rivals:[["fjord",14,-2,"Nadia"]],t:{nitroOn:1,needle:.5},cam:[-6.5,1.9,1]}); const r=await g.run(.3); const R=e=>{const b=$(e).getBoundingClientRect();return [e,b.left|0,b.top|0,b.right|0,b.bottom|0]}; const P=$('.p-steer'),f=(t,x,y)=>P.dispatchEvent(new PointerEvent(t,{pointerId:5,clientX:x,clientY:y,bubbles:true})); f('pointerdown',120,innerHeight-80); f('pointermove',152,innerHeight-80); const st=g.hud.touch.steer; f('pointerup',152,innerHeight-80); const B=$('.p-g.brake'); B.dispatchEvent(new PointerEvent('pointerdown',{pointerId:6})); const br={...g.hud.touch}; B.dispatchEvent(new PointerEvent('pointerup',{pointerId:6})); return [st,br.brake,br.throttle,g.hud.touch.throttle,g.hud.touch.steer,['.h-tl','.h-tr','.h-map','.h-br','.h-nitro','.p-top','.p-g.brake','.p-g.hand','.p-g.nitro'].map(R)]`],
+ ['plane',`g.open({course:"summit",s:500,v:80,id:"valkyr",alt:90,cam:[-19,4,3],rings:[{x:-2000,y:200,z:-500,done:false}]}); return await g.run(.3)`],
+];

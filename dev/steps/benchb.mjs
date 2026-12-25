@@ -1,0 +1,2 @@
+const go = (id, x = '') => [id, `g.open("${id}"); await w(500); g.still(); click(".bn-start"); const a=g.run(6); g.thr(.8); const r=[g.b.probs.map(p=>p.text),a,g.run(4)]; ${x} await w(500); g.still(); await w(400); return r`];
+export default [go('oracle', 'g.b.do_hideSeq();'), go('volt', 'g.b.do_hideSeq(); g.tapAt(g.mid("diff"));'), go('marlin', 'g.b.do_hideSeq();'), go('atlas', 'g.b.do_hideSeq(); g.tapAt(g.mid("turbine"));'), go('gannet', 'g.b.do_hideSeq();'), go('pelican', 'g.b.do_hideSeq(); g.tapAt(g.mid("engine"));'), go('katabatic')];

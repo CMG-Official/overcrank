@@ -1,0 +1,16 @@
+export default [
+ ['pip','g.open({course:"blossom",s:900,v:64,id:"pip",t:{nitroOn:1,needle:.5,nitro:.6},cam:[-4.6,1.6,.4]}); return await g.run(.6)'],
+ ['pip3','g.open({course:"mesa",s:900,v:64,id:"pip",t:{nitroOn:3,nitro:.6},cam:[-4.6,1.6,1.4]}); return await g.run(.6)'],
+ ['drift','g.open({course:"blossom",s:330,v:24,ang:.55,slip:.8,rivals:[["fjord",14,-2,"Nadia"],["tango",-18,3,"Milo"]],cam:[-6.5,2,3.2]}); g.ev("drift",{time:3.2,credits:120}); return await g.run(1.6)'],
+ ['nitro','g.open({course:"blossom",s:900,v:62,t:{nitroOn:1,needle:.5,nitro:.6},rivals:[["fjord",14,-2,"Nadia"]],cam:[-6.5,1.9,1.5]}); await g.run(.4); g.ev("nearmiss",{credits:40}); return await g.run(.5)'],
+ ['asphalt','await g.sky("noon"); g.open({course:"mesa",s:600,v:22,ang:.6,slip:.9,cam:[-7,2.2,4]}); return await g.run(1.8)'],
+ ['marks','g.o({slip:0,ang:0,cam:[8,4,1],look:-14}); return await g.run(1.6)'],
+ ['grid','g.open({course:"neon",s:0,v:0,rivals:[["fjord",8,-3,"Nadia"],["tango",8,3,"Milo"],["oracle",-8,3,"Ines"]],cam:[-6.5,1.9,1.5]}); g.race.phase="grid"; g.race.count=1.4; return await g.run(.4)'],
+ ['hot','g.open({course:"mesa",s:900,v:40,rivals:[["fjord",40,-3,"Nadia"]],o:{temp:140,rpm:8100,health:.3},cam:[-6.5,1.9,1.5]}); return await g.run(1.5)'],
+ ['grass','g.open({course:"blossom",s:900,v:26,id:"trail",ground:"grass",slip:.5,lat:14,cam:[-5,1.5,2]}); return await g.run(1)'],
+ ['raincar','await g.sky("rain"); g.open({course:"cedar",s:900,v:36,id:"fjord",ang:.3,slip:.5,cam:[-6.5,1.6,1.5]}); return await g.run(1.4)'],
+ ['boat','await g.sky("spring",.55); g.open({course:"bay",s:500,v:22,id:"marlin",cam:[-13,4.4,5]}); return await g.run(4)'],
+ ['boatside','g.o({cam:[2,2,14],look:-2}); return await g.run(.5)'],
+ ['heli','g.open({course:"summit",s:9000,v:3,id:"kestrel",alt:6,cam:[-16,3,9],up:0}); return await g.run(2)'],
+ ['helisea','g.open({course:"bay",s:500,v:3,id:"kestrel",alt:6,cam:[-16,5,9],up:-3,rings:[{x:-2060,y:60,z:1000,done:false}]}); return await g.run(2.4)'],
+];
